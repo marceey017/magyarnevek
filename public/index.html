@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magyarnevek</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Magyarnevek</h1>
+        <nav aria-label="Nézetek">
+            <button type="button" value="names" aria-current="true">Névlista</button>
+            <button type="button" value="search">Keresés</button>
+            <button type="button" value="stats">Statisztika</button>
+        </nav>
+
+        <form id="names">
+            <div class="fields">
+                <label>Kezdőbetű <input name="firstLetter" maxlength="3"></label>
+                <label>Szöveg <input name="search" type="search"></label>
+                <label>Keresés helye
+                    <select name="searchIn"><option value="name">Név</option><option value="all">Név és leírás</option></select>
+                </label>
+                <label>Nem
+                    <select name="sex"><option value="">Mindegy</option><option value="1">Férfi</option><option value="2">Női</option><option value="3">Uniszex</option></select>
+                </label>
+                <label>Anyakönyvezhető
+                    <select name="certificate"><option value="">Mindegy</option><option value="true">Igen</option><option value="false">Nem</option></select>
+                </label>
+                <label>Eredetcsoport
+                    <select name="group"><option value="">Mindegy</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>100</option><option>200</option></select>
+                </label>
+                <label>Név oldalanként
+                    <select name="limit"><option>20</option><option>10</option><option>5</option></select>
+                </label>
+            </div>
+            <button class="primary" type="submit">Szűrés</button>
+        </form>
+
+        <form id="search" hidden>
+            <label>Név vagy keresőszó <input name="q" type="search" placeholder="pl. István"></label>
+            <details>
+                <summary>További szűrők</summary>
+                <div class="fields">
+                    <label>Nem
+                        <select name="sex"><option value="">Mindegy</option><option value="1">Férfi</option><option value="2">Női</option><option value="3">Uniszex</option></select>
+                    </label>
+                    <label>Anyakönyvezhető
+                        <select name="certificate"><option value="">Mindegy</option><option value="true">Igen</option><option value="false">Nem</option></select>
+                    </label>
+                    <label>Eredetcsoport
+                        <select name="group"><option value="">Mindegy</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>100</option><option>200</option></select>
+                    </label>
+                    <label>Név kezdete <input name="nameStart"></label>
+                    <label>Név vége <input name="nameEnd"></label>
+                    <label>Szöveg a leírásban <input name="descContains"></label>
+                    <label>Legkevesebb szótag <input name="syllableMin" type="number" min="1"></label>
+                    <label>Legtöbb szótag <input name="syllableMax" type="number" min="1"></label>
+                    <label>Névnap kezdete (hó-nap) <input name="namedayFrom" placeholder="3-15"></label>
+                    <label>Névnap vége (hó-nap) <input name="namedayTo" placeholder="8-20"></label>
+                    <label>Magánhangzók <input name="containVowels" placeholder="a,e"></label>
+                    <label>Mássalhangzók <input name="containConsonants" placeholder="r,cs,ty"></label>
+                    <label><input name="containVowelsOnly" type="checkbox" value="true"> Csak a megadott magánhangzók</label>
+                    <label><input name="containConsonantsOnly" type="checkbox" value="true"> Csak a megadott mássalhangzók</label>
+                </div>
+                <fieldset>
+                    <legend>Hangrend</legend>
+                    <label><input name="vhLow" type="checkbox" value="true"> Mély</label>
+                    <label><input name="vhMixed" type="checkbox" value="true"> Vegyes</label>
+                    <label><input name="vhHigh" type="checkbox" value="true"> Magas</label>
+                </fieldset>
+            </details>
+            <button class="primary" type="submit">Keresés</button>
+        </form>
+
+        <form id="stats" hidden>
+            <div class="fields">
+                <label>Név (több is lehet) <input name="name" placeholder="Anna,Péter"></label>
+                <label>Év vagy időszak <input name="year" placeholder="2020 vagy 1995-1999"></label>
+                <label>Összehasonlítandó évek <input name="compare" placeholder="2020,2021"></label>
+                <label>Nem
+                    <select name="sex"><option value="">Mindegy</option><option value="1">Férfi</option><option value="2">Női</option><option value="3">Uniszex</option></select>
+                </label>
+                <label>Találatok száma <input name="limit" type="number" min="1" max="20" value="20"></label>
+            </div>
+            <button class="primary" type="submit">Lekérés</button>
+        </form>
+
+        <div class="results">
+            <section id="results" aria-labelledby="results-title">
+                <h2 id="results-title">Nevek</h2>
+                <p id="status" role="status"></p>
+                <ul id="name-list"></ul>
+                <div id="pagination" hidden>
+                    <button id="previous" type="button">Előző</button>
+                    <span id="page"></span>
+                    <button id="next" type="button">Következő</button>
+                </div>
+                <div class="table-wrap">
+                    <table id="stats-table" hidden>
+                        <thead><tr><th>Név</th><th>Év</th><th>Első utónév</th><th>Második utónév</th><th>Nem</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="name-details" aria-live="polite" aria-labelledby="details-title" hidden>
+                <h2 id="details-title"></h2>
+                <div id="details-content"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
