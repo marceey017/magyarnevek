@@ -43,7 +43,7 @@ class NameController extends Controller
             'pageToken' => 'nullable|string|max:2000',
         ]);
 
-        $search = trim($request->input('search', ''));
+        $search = trim($request->input('search') ?? '');
         $token = $request->input('pageToken', '');
         $parameters = ['fields' => 'name,sex', 'limit' => 20];
 
